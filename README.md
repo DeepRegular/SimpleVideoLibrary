@@ -2,7 +2,7 @@
 
 フォルダに置いた動画を、ブラウザで一覧・検索・再生できるようにする PHP スクリプトです。家庭内や社内での動画配信を想定しています。データベースは使いません。
 
-現在のバージョンは 2.0.0 です。ffmpeg を使わない 1 系は [SimpleVideoSharing](https://github.com/DeepRegular/SimpleVideoSharing) で公開しています([1 系との違い](#1-系との違い))。
+現在のバージョンは 2.0.1 です。ffmpeg を使わない 1 系は [SimpleVideoSharing](https://github.com/DeepRegular/SimpleVideoSharing) で公開しています([1 系との違い](#1-系との違い))。
 
 ![トップページ](docs/screenshot.png)
 

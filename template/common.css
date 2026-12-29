@@ -669,23 +669,26 @@ body {
 /* ---------- Pagination ---------- */
 
 .pagination {
-    margin-top: 32px;
+    margin-top: 20px;
 
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
 
-    gap: 12px;
+    gap: 8px 20px;
 }
 
 .pagination-list {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
 
     gap: 8px;
 }
 
-.page-link {
+.page-link,
+.page-gap {
     min-width: 42px;
     height: 42px;
 
@@ -694,7 +697,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+}
 
+.page-link {
     border-radius: 12px;
 
     background: var(--surface);
@@ -707,6 +712,62 @@ body {
 .page-current {
     background: var(--accent);
     color: #fff;
+}
+
+.page-disabled {
+    opacity: 0.4;
+}
+
+.page-gap {
+    padding: 0;
+
+    color: var(--muted);
+}
+
+.page-jump {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.page-jump .page-link {
+    border: 0;
+
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+.page-input {
+    width: 60px;
+    height: 42px;
+
+    padding: 0 4px;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: var(--surface);
+
+    /* 16px 未満だと iPhone が入力時に拡大する */
+    font-size: 16px;
+    color: var(--text);
+    text-align: center;
+
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.page-input::-webkit-inner-spin-button,
+.page-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 /* ---------- Focus ---------- */
@@ -765,6 +826,62 @@ button:focus-visible {
         width: 100vw;
 
         border-radius: 0;
+    }
+
+    /* 1段目に番号、2段目に「前へ・入力欄・次へ」を並べる */
+    .pagination {
+        gap: 4px;
+
+        font-size: 0.9rem;
+    }
+
+    .pagination-list {
+        display: contents;
+    }
+
+    .pagination::after {
+        content: "";
+
+        order: 1;
+        flex-basis: 100%;
+    }
+
+    .pagination-list .page-link,
+    .page-gap {
+        min-width: 32px;
+        height: 36px;
+
+        padding: 0 4px;
+    }
+
+    .pagination-list .page-step {
+        order: 2;
+
+        padding: 0 12px;
+    }
+
+    .page-jump {
+        order: 3;
+
+        gap: 6px;
+        margin-inline: 8px;
+    }
+
+    .page-jump .page-link,
+    .page-input {
+        height: 36px;
+    }
+
+    .page-jump .page-link {
+        padding: 0 8px;
+    }
+
+    .page-input {
+        width: 52px;
+    }
+
+    .pagination-list .page-step:last-child {
+        order: 4;
     }
 }
 

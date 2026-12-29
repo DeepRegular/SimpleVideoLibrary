@@ -290,6 +290,10 @@ function paginate(array $items, int $page, int $limit): array
     return [$paged, $total, $page];
 }
 
+/*
+ * ページ番号は最大 9 枠
+ * (先頭・最終・現在位置の前後だけを出し、間は「…」にする)
+ */
 function pagination(int $page, int $total, int $limit, string $key = 'page'): string
 {
     if ($total <= $limit) return '';
@@ -299,23 +303,89 @@ function pagination(int $page, int $total, int $limit, string $key = 'page'): st
     $q = $_GET;
     unset($q[$key]);
 
-    $html = "<div class='pagination'><div class='pagination-list'>";
+    $link = static function (int $to, string $label, string $rel = '') use ($q, $key): string {
+        $q[$key] = $to;
+        $safeUrl = htmlspecialchars('?' . http_build_query($q), ENT_QUOTES, 'UTF-8');
 
-    for ($i = 1; $i <= $pages; $i++) {
+        $attr = $rel === '' ? "class='page-link'" : "class='page-link page-step' rel='{$rel}'";
 
-        $q[$key] = $i;
-        $url = '?' . http_build_query($q);
+        return "<a {$attr} href='{$safeUrl}'>{$label}</a>";
+    };
 
-        $safeUrl = htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    $html = "<nav class='pagination' aria-label='ページ送り'><div class='pagination-list'>";
+
+    // 端のページでも枠を残し、ボタンの位置がずれないようにする
+    $html .= $page > 1
+    ? $link($page - 1, '‹ 前へ', 'prev')
+    : "<span class='page-link page-step page-disabled'>‹ 前へ</span>";
+
+    foreach (pageNumbers($page, $pages) as $i) {
+
+        if ($i === 0) {
+            $html .= "<span class='page-gap'>…</span>";
+            continue;
+        }
 
         $html .= $i === $page
-        ? "<span class='page-link page-current'>{$i}</span>"
-        : "<a class='page-link' href='{$safeUrl}'>{$i}</a>";
+        ? "<span class='page-link page-current' aria-current='page'>{$i}</span>"
+        : $link($i, (string)$i);
     }
 
-    $html .= '</div></div>';
+    $html .= $page < $pages
+    ? $link($page + 1, '次へ ›', 'next')
+    : "<span class='page-link page-step page-disabled'>次へ ›</span>";
 
-    return $html;
+    $html .= '</div>';
+
+    if ($pages > 9) {
+        $html .= pageJump($page, $pages, $key, $q);
+    }
+
+    return $html . '</nav>';
+}
+
+/*
+ * 表示するページ番号の並び。0 は「…」
+ */
+function pageNumbers(int $page, int $pages): array
+{
+    if ($pages <= 9) return range(1, $pages);
+
+    $from = max(3, min($page - 2, $pages - 6));
+    $to   = $from + 4;
+
+    return [
+        1,
+        $from === 3 ? 2 : 0,
+        ...range($from, $to),
+        $to === $pages - 2 ? $pages - 1 : 0,
+        $pages,
+    ];
+}
+
+/*
+ * ページ番号を入力して移動するフォーム
+ */
+function pageJump(int $page, int $pages, string $key, array $query): string
+{
+    $html = "<form class='page-jump' method='get'>";
+
+    foreach ($query as $name => $value) {
+
+        if (!is_string($value)) continue;
+
+        $safeName  = htmlspecialchars((string)$name, ENT_QUOTES, 'UTF-8');
+        $safeValue = htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+
+        $html .= "<input type='hidden' name='{$safeName}' value='{$safeValue}'>";
+    }
+
+    return $html
+    . "<input class='page-input' type='number' name='{$key}' value='{$page}'"
+    . " min='1' max='{$pages}' required aria-label='ページ番号'>"
+    . "<span>/ {$pages} ページ</span>"
+    . "<button class='page-link' type='submit'>移動</button>"
+    . '</form>';
 }
 
 /* =========================
