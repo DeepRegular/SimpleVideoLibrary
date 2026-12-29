@@ -18,7 +18,7 @@ return [
     'latest_limit' => 24,
 
     // 索引に載せる拡張子（小文字）
-    'extensions' => ['mp4', 'mkv', 'webm', 'mov', 'avi', 'm4v'],
+    'extensions' => ['mp4', 'mkv', 'webm', 'mov', 'm4v'],
 
     // コマンドの場所。PATH が通っていなければフルパスで書く
     'ffmpeg'  => 'ffmpeg',
