@@ -148,6 +148,27 @@ location ~ ^/videos/(.*\.(json|tmp|lock|md)|LICENSE|(config|config\.default|buil
 
 設定したら、`https://(サイトのアドレス)/index.json` を開き、403 になることを確かめてください。
 
+#### Basic 認証をかける場合
+
+`location /videos/` に認証を書くだけでは、`index.php` を直接開かれたときに認証が効かないことがあります。nginx は、別の場所にある `location ~ \.php$` を優先するためです。次のように、PHP の設定も `/videos/` の中に入れてください。上の `deny all` の設定も、この中に書きます。
+
+```nginx
+location /videos/ {
+    auth_basic           "Login";
+    auth_basic_user_file /etc/nginx/.htpasswd;
+
+    location ~ (\.(json|tmp|lock|md)|/LICENSE|/(config|config\.default|build_index)\.php|/\.git.*|/\.htaccess)$ {
+        deny all;
+    }
+
+    location ~ \.php$ {
+        # いつもの PHP の設定(fastcgi_pass など)をここにも書く
+    }
+}
+```
+
+設定したら、ログインしていないブラウザで `https://(サイトのアドレス)/index.php` を開き、パスワードを求められることを確かめてください。
+
 ### HTTPS をリバースプロキシで受ける場合
 
 プロキシから `X-Forwarded-Proto: https` を渡してください。HTTPS 用のセキュリティヘッダーを付けるかどうかを、これで判断します。
