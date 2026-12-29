@@ -1,0 +1,10 @@
+# 利用者ごとの設定
+/config.php
+
+# 動画と生成物
+/Videos
+/thumbnails/
+/meta_cache/
+/index.json
+/index.json.tmp
+/build.lock

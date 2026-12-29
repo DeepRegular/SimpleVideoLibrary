@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{PageTitle}}</title>
+
+    <meta name="description" content="{{PageTitle}}">
+
+    <link rel="stylesheet" href="template/common.css">
+</head>
+<body>
+
+<header class="site-header">
+
+    <nav class="global-nav" aria-label="グローバルメニュー">
+
+        <ul class="nav-list">
+
+            <li class="nav-item">
+                <a href="./" class="nav-link">
+                    Home
+                </a>
+            </li>
+
+            {{Menu}}
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<nav class="breadcrumbs-wrap" aria-label="パンくずリスト">
+
+    <ol class="breadcrumbs-list">
+
+        <li class="breadcrumbs-item">
+            <a href="./">Home</a>
+        </li>
+
+        <li class="breadcrumbs-item">
+            <span>検索</span>
+        </li>
+
+    </ol>
+
+</nav>
+
+<main class="page-main">
+
+    <!-- =========================
+         SEARCH FORM
+    ========================== -->
+
+    <form
+        class="search-bar-wrap"
+        method="GET"
+        action="./"
+    >
+
+        <input
+            type="search"
+            name="search"
+            class="search-bar"
+            placeholder="動画を検索..."
+            value="{{SearchQuery}}"
+            autocomplete="off"
+            aria-label="動画検索"
+        >
+
+        <span class="search-count">
+            タイトル: {{TitleCount}} 件 /
+            シリーズ: {{SeriesCount}} 件
+        </span>
+
+    </form>
+
+    <!-- =========================
+         SERIES RESULTS
+    ========================== -->
+
+    <section class="search-section search-section-series">
+
+        <h2 class="section-title">
+            シリーズ検索結果 ({{SeriesCount}})
+        </h2>
+
+        <ul class="content-grid">
+            {{SeriesResults}}
+        </ul>
+
+        {{SeriesPagination}}
+
+    </section>
+
+    <!-- =========================
+         DIVIDER
+    ========================== -->
+
+    <div class="search-divider"></div>
+
+    <!-- =========================
+         TITLE RESULTS
+    ========================== -->
+
+    <section class="search-section search-section-title">
+
+        <h2 class="section-title">
+            タイトル検索結果 ({{TitleCount}})
+        </h2>
+
+        <ul class="content-grid">
+            {{TitleResults}}
+        </ul>
+
+        {{TitlePagination}}
+
+    </section>
+
+    <!-- =========================
+         EMPTY
+    ========================== -->
+
+    <p class="empty-msg" {{EmptyState}}>
+        該当するアイテムがありません
+    </p>
+
+</main>
+
+</body>
+</html>

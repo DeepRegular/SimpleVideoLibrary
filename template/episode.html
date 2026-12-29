@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{PageTitle}}</title>
+
+    <meta name="description" content="{{PageTitle}}">
+
+    <meta property="og:title" content="{{PageTitle}}">
+    <meta property="og:type" content="video.other">
+    <meta property="og:image" content="{{ThumbnailURL}}">
+
+    <link rel="stylesheet" href="assets/plyr/plyr.css">
+
+    <!-- Plyr本体（外部JS・CSP対応） -->
+    <script src="assets/plyr/plyr.min.js" defer></script>
+
+    <link rel="stylesheet" href="template/common.css">
+</head>
+
+<body class="watch-page watch-compact">
+
+<header class="site-header">
+
+    <nav class="global-nav" aria-label="グローバルメニュー">
+
+        <ul class="nav-list">
+
+            <li class="nav-item">
+                <a href="./" class="nav-link">
+                    Home
+                </a>
+            </li>
+
+            {{Menu}}
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<nav class="breadcrumbs-wrap" aria-label="パンくずリスト">
+
+    <ol class="breadcrumbs-list">
+        {{Breadcrumbs}}
+    </ol>
+
+</nav>
+
+<main class="watch-main">
+
+    <section class="player-wrap">
+
+        <video
+            id="player"
+            class="video-player"
+            playsinline
+            controls
+            preload="metadata"
+            poster="{{ThumbnailURL}}"
+            data-episode="{{Episode}}"
+        >
+
+            <!-- typeは書かない: video/mkv 等は存在せず、ブラウザが再生を諦める -->
+            <source src="{{MovieURL}}">
+
+            お使いのブラウザは動画再生に対応していません。
+
+        </video>
+
+    </section>
+
+</main>
+
+<nav class="subnav-wrap" aria-label="前後エピソードナビ">
+
+    <ul class="subnav-list">
+        {{SubNav}}
+    </ul>
+
+</nav>
+
+<!-- CSP対応：完全外部JS -->
+<script src="assets/player.js" defer></script>
+
+</body>
+</html>

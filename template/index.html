@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{PageTitle}}</title>
+
+    <meta name="description" content="{{PageTitle}}">
+
+    <link rel="stylesheet" href="template/common.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="global-nav" aria-label="グローバルメニュー">
+
+        <ul class="nav-list">
+
+            <li class="nav-item">
+                <a href="./" class="nav-link">
+                    Home
+                </a>
+            </li>
+
+            {{Menu}}
+
+        </ul>
+
+    </nav>
+</header>
+
+<nav class="breadcrumbs-wrap" aria-label="パンくずリスト">
+
+    <ol class="breadcrumbs-list">
+        {{Breadcrumbs}}
+    </ol>
+
+</nav>
+
+<main class="page-main">
+
+    <!-- =========================
+         SEARCH
+    ========================== -->
+
+    <form
+        class="search-bar-wrap"
+        method="GET"
+        action="./"
+    >
+
+        <input
+            type="search"
+            name="search"
+            class="search-bar"
+            placeholder="動画を検索..."
+            value="{{SearchQuery}}"
+            autocomplete="off"
+            aria-label="動画検索"
+        >
+
+    </form>
+
+    <!-- =========================
+         SECTION TITLE
+    ========================== -->
+
+    {{SectionTitle}}
+
+    <!-- =========================
+         CONTENT GRID
+    ========================== -->
+
+    <ul class="content-grid">
+        {{ContentsList}}
+    </ul>
+
+    <!-- =========================
+         EMPTY
+    ========================== -->
+
+    <p class="empty-msg" {{EmptyState}}>
+        該当するアイテムがありません
+    </p>
+
+    <!-- =========================
+         PAGINATION
+    ========================== -->
+
+    {{Pagination}}
+
+</main>
+
+</body>
+</html>

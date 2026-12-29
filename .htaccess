@@ -1,0 +1,10 @@
+# 索引・設定・作業用ファイルを外から見えないようにする
+# (Apache 用。AllowOverride に AuthConfig と FileInfo が必要)
+
+<FilesMatch "(\.(json|tmp|lock|md)|^LICENSE|^\.ht.*|^(config|config\.default|build_index)\.php)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/\.git"
+</IfModule>
